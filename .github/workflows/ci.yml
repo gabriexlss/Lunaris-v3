@@ -43,8 +43,9 @@ jobs:
               env:
                   FAIL_ON_ERROR: true
 
+            - name: Test Project
+              run: pnpm run test
+
             - name: Build Project
               run: pnpm run build
 
-            - name: Test Project
-              run: pnpm run test
