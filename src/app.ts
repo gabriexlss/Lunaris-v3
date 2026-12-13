@@ -4,6 +4,16 @@ import express from "express"
 import { env } from "./env.js"
 import rotas from "./mainRoutes.js"
 
+// definindo tipos globais do express
+declare global {
+    namespace Express {
+        interface Request {
+            usuario: string
+            dispositivo: string
+        }
+    }
+}
+
 // definindo o app
 const app = express()
 
@@ -15,7 +25,7 @@ app.use(
         origin: env.CORS,
         methods: ["GET", "POST", "PATCH", "DELETE"],
         credentials: true,
-    }),
+    })
 )
 
 // permitindo que o servidor leia JSON
