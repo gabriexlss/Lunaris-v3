@@ -42,7 +42,19 @@ export const criarUsuarioSchema = createInsertSchema(usuariosTable)
         email: z
             .email("Email não possui formato de Email.")
             .min(5, "Email não pode ser vazio.")
-            .max(255, "Email muito longo."),
+            .max(255, "Email muito longo.")
+            .trim(),  
+        nome: z
+            .string("Nome deve ser uma string.")
+            .min(3, "Nome deve ter no minimo 3 caracteres")
+            .max(50, "Nome deve ter no máximo 50 caracteres")
+            .trim(),  
+        username: z
+            .string("Username deve ser uma string")
+            .min(6, "Username deve ter no mínimo 6 caracteres")
+            .max(25, "Username deve ter no maximo 25 caracteres")
+            .regex(/^[a-zA-Z0-9]+$/, "Use apenas letras e números, sem espaços ou caracteres especiais")
+            .trim()
     })
 // schema pra logar o usuario
 export const logarUsuarioSchema = criarUsuarioSchema

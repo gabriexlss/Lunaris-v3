@@ -51,18 +51,18 @@ export const controllerUsuario = {
             }
         }
         return res
-                .status(201)
-                .cookie("sessao_token", token, {
-                    httpOnly: true,
-                    secure: env.NODE_ENV === "production",
-                    sameSite: "lax",
-                    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 dias
-                    path: "/",
-                })
-                .json({
-                    msg: "Usuario Criado com sucesso.",
-                    "msg-code": 0,
-                })
+            .status(201)
+            .cookie("sessao_token", token, {
+                httpOnly: true,
+                secure: env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 30 * 24 * 60 * 60 * 1000, // 30 dias
+                path: "/",
+            })
+            .json({
+                msg: "Usuario Criado com sucesso.",
+                "msg-code": 0,
+            })
     },
     // edita o usuario
     editarUsuario: async (req: Request, res: Response) => {
@@ -70,7 +70,7 @@ export const controllerUsuario = {
         const dadosBrutos = editarUsuarioSchema.safeParse(req.body)
 
         // validação
-        if(!dadosBrutos.success){
+        if (!dadosBrutos.success) {
             return res.status(400).json({
                 msg: "Dados Inválidos para criação do usuario.",
                 "msg-code": 2,
@@ -83,7 +83,14 @@ export const controllerUsuario = {
 
         // chamando o service
         try {
-            await serviceUsuario.editarUsuario({ nome, username, senha, email, senhaAtual, usuario })
+            const usuarioEditado = await serviceUsuario.editarUsuario({ nome, username, senha, email, senhaAtual, usuario })
+
+            // retornando o usuario
+            return res.status(200).json({
+                msg: "Usuario Editado com sucesso.",
+                "msg-code": 0,
+                usuario: usuarioEditado
+            })
         } catch (erro) {
             const { message } = extrairErro.erro(erro)
 
@@ -119,13 +126,8 @@ export const controllerUsuario = {
                         msg: "Erro Interno no Servidor.",
                         "erro-msg": 1,
                     })
-                }
             }
-            // retornando o usuario
-            return res.status(200).json({
-            msg: "Usuario Editado com sucesso.",
-            "msg-code": 0,
-        })
+        }
     },
     // obtem o usuario pelo id no cookie
     obterUsuario: async (req: Request, res: Response) => {
@@ -143,7 +145,7 @@ export const controllerUsuario = {
             const usuariosTratados = dadosUsuario.map(({ senha, ...u }) => u)
 
             return res.status(200).json({
-                usuarios: usuariosTratados,
+                usuario: usuariosTratados[0],
                 "msg-code": 0,
             })
         } catch (erro) {
@@ -160,7 +162,7 @@ export const controllerUsuario = {
         const dadosBrutos = excluirUsuarioSchema.safeParse(req.body)
 
         // validação
-        if(!dadosBrutos.success){
+        if (!dadosBrutos.success) {
             return res.status(400).json({
                 msg: "Dados Inválidos para excluir usuario.",
                 "msg-code": 2,
@@ -189,12 +191,12 @@ export const controllerUsuario = {
                         msg: "Erro Interno no Servidor.",
                         "erro-msg": 1,
                     })
-                }
             }
-            // retornando o usuario
-            return res.status(200).json({
+        }
+        // retornando o usuario
+        return res.status(200).json({
             msg: "Usuario excluido com sucesso.",
-            "msg-code": 0,
+            "msg-code": 0
         })
     },
 }

@@ -38,3 +38,6 @@ jobs:
 
             - name: Build Project
               run: pnpm run build
+
+            - name: Test Project
+              run: pnpm run test

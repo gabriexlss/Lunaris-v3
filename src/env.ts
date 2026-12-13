@@ -4,7 +4,7 @@ import { z } from "zod"
 // schema do .env
 const envSchema = z.object({
     DATABASE_URL: z.string("URL do Banco de Dados deve ser uma String.").min(5, "URL Curta demais para ser válida."),
-    NODE_ENV: z.enum(["development", "production"]),
+    NODE_ENV: z.enum(["development", "production", "test"]),
     PORT: z.coerce
         .number("Porta do ENV deve ser um número")
         .int("Porta do ENV deve ser um número inteiro")
