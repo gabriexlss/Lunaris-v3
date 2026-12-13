@@ -18,7 +18,7 @@ const contexto: contextoProps = {
 
 // Dados pra criação do usuario de teste
 export const GerarUsernameRegex = new RandExp(/^[a-zA-Z0-9]{10,15}$/)
-export const GerarSenhaRegex = new RandExp(/[A-Z]{1}[a-z]{1}[0-9]{1}[!@#$%&*]{1}[A-Za-z0-9!@#$%&*]{4,21}/)
+export const GerarSenhaRegex = new RandExp(/[A-Z]{1}[a-z]{1}[0-9]{1}[!@#$%&*]{1}[A-Za-z0-9!@#$%&*]{4,19}/)
 
 const CadastroDados = {
     app,
