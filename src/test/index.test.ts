@@ -1,19 +1,19 @@
-import app from "../app.js"
-import { TestesUsuario } from "./tests/usuario.steps.js";
-import RandExp from '@unabandoned/randexp';
 import { randomBytes } from "node:crypto"
+import RandExp from "@unabandoned/randexp"
+import app from "../app.js"
+import { TestesUsuario } from "./tests/usuario.steps.js"
 
 // primeira vez usando o vitest e supertest
-// aqui no contexto vou guardar o cookie que é basicamente o meio principal 
+// aqui no contexto vou guardar o cookie que é basicamente o meio principal
 export interface contextoProps {
-    cookie: string | undefined,
-    senha: string | undefined,
+    cookie: string | undefined
+    senha: string | undefined
     login: string | undefined
 }
 const contexto: contextoProps = {
     cookie: undefined,
     senha: undefined,
-    login: undefined
+    login: undefined,
 }
 
 // Dados pra criação do usuario de teste
@@ -25,7 +25,7 @@ const CadastroDados = {
     email: `usuarioteste_${randomBytes(24).toString("hex")}@email.com`,
     nome: `usuarioteste_${randomBytes(12).toString("hex")}`,
     username: `teste${GerarUsernameRegex.gen()}`,
-    senha: GerarSenhaRegex.gen()
+    senha: GerarSenhaRegex.gen(),
 }
 
 // testa o fluxo de cadastro e autenticação
@@ -36,5 +36,3 @@ TestesUsuario.DadosUsuario(app, contexto)
 
 // testa e exclui o usuario
 TestesUsuario.excluirUsuario(app, contexto)
-
-

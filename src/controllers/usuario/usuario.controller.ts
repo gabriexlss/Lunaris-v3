@@ -1,9 +1,9 @@
 import type { Request, Response } from "express"
 import { z } from "zod"
 import { criarUsuarioSchema, editarUsuarioSchema, excluirUsuarioSchema } from "../../db/schema.js"
+import { env } from "../../env.js"
 import { serviceUsuario } from "../../services/usuarios/usuario.service.js"
 import { extrairErro } from "../../utils/extrairErros.js"
-import { env } from "../../env.js";
 
 // controller do usuario
 export const controllerUsuario = {
@@ -27,7 +27,7 @@ export const controllerUsuario = {
         // chamando o service
         let token: string
         try {
-            ({ token } = await serviceUsuario.criarUsuario({ username, nome, email, senha, ip, agente }))
+            ;({ token } = await serviceUsuario.criarUsuario({ username, nome, email, senha, ip, agente }))
         } catch (erro) {
             const { message } = extrairErro.erro(erro)
 
@@ -83,13 +83,20 @@ export const controllerUsuario = {
 
         // chamando o service
         try {
-            const usuarioEditado = await serviceUsuario.editarUsuario({ nome, username, senha, email, senhaAtual, usuario })
+            const usuarioEditado = await serviceUsuario.editarUsuario({
+                nome,
+                username,
+                senha,
+                email,
+                senhaAtual,
+                usuario,
+            })
 
             // retornando o usuario
             return res.status(200).json({
                 msg: "Usuario Editado com sucesso.",
                 "msg-code": 0,
-                usuario: usuarioEditado
+                usuario: usuarioEditado,
             })
         } catch (erro) {
             const { message } = extrairErro.erro(erro)
@@ -196,7 +203,7 @@ export const controllerUsuario = {
         // retornando o usuario
         return res.status(200).json({
             msg: "Usuario excluido com sucesso.",
-            "msg-code": 0
+            "msg-code": 0,
         })
     },
 }

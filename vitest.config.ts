@@ -1,5 +1,5 @@
 // vitest.config.ts
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config"
 
 export default defineConfig({
     test: {
@@ -12,4 +12,4 @@ export default defineConfig({
         // deixa com 15s de tempo de espera maximo pro banco de dados responder
         testTimeout: 15000,
     },
-});
+})

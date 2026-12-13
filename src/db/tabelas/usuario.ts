@@ -28,7 +28,7 @@ export const criarUsuarioSchema = createInsertSchema(usuariosTable)
         nome: true,
         username: true,
         email: true,
-        senha: true
+        senha: true,
     })
     .extend({
         senha: z
@@ -43,18 +43,18 @@ export const criarUsuarioSchema = createInsertSchema(usuariosTable)
             .email("Email não possui formato de Email.")
             .min(5, "Email não pode ser vazio.")
             .max(255, "Email muito longo.")
-            .trim(),  
+            .trim(),
         nome: z
             .string("Nome deve ser uma string.")
             .min(3, "Nome deve ter no minimo 3 caracteres")
             .max(50, "Nome deve ter no máximo 50 caracteres")
-            .trim(),  
+            .trim(),
         username: z
             .string("Username deve ser uma string")
             .min(6, "Username deve ter no mínimo 6 caracteres")
             .max(25, "Username deve ter no maximo 25 caracteres")
             .regex(/^[a-zA-Z0-9]+$/, "Use apenas letras e números, sem espaços ou caracteres especiais")
-            .trim()
+            .trim(),
     })
 // schema pra logar o usuario
 export const logarUsuarioSchema = criarUsuarioSchema
@@ -65,12 +65,14 @@ export const logarUsuarioSchema = criarUsuarioSchema
         login: z.string("Login deve ser uma string").min(1, "login não pode estar vazio."),
     })
 // schema pra editar o usuario
-export const editarUsuarioSchema = criarUsuarioSchema.extend({
-    senhaAtual: criarUsuarioSchema.shape.senha
-}).partial()
+export const editarUsuarioSchema = criarUsuarioSchema
+    .extend({
+        senhaAtual: criarUsuarioSchema.shape.senha,
+    })
+    .partial()
 
 export const excluirUsuarioSchema = usuariosSchema.pick({
-    senha: true
+    senha: true,
 })
 
 export type Usuario = z.infer<typeof usuariosSchema>

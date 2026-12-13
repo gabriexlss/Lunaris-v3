@@ -3,7 +3,7 @@ import { z } from "zod"
 import { logarUsuarioSchema } from "../../db/schema.js"
 import { env } from "../../env.js"
 import { serviceAutenticacao } from "../../services/usuarios/autenticacao.service.js"
-import { extrairErro } from "../../utils/extrairErros.js";
+import { extrairErro } from "../../utils/extrairErros.js"
 
 // controller da autenticacao
 export const controllerAutenticacao = {
@@ -67,12 +67,12 @@ export const controllerAutenticacao = {
         // criação do schema
         const deslogarUsuarioSchema = z.object({
             todos: z.preprocess((t) => {
-                if(typeof t === "boolean"){
+                if (typeof t === "boolean") {
                     return t
-                } else if (typeof t === "string"){
+                } else if (typeof t === "string") {
                     const normalizado = t.trim().toLowerCase()
 
-                    switch(normalizado){
+                    switch (normalizado) {
                         case "true":
                             return true
                         case "false":
@@ -83,10 +83,13 @@ export const controllerAutenticacao = {
                 } else {
                     return undefined
                 }
-            },
-            z.boolean("'todos' deve ser um valor booleano").default(false)
-        ),
-        dispositivo: z.string("Dispositivo deve ser um string.").min(1, "dispositivo não pode ser vazio").max(255, "dispositivo não pode passar de 255 caracteres").trim().optional()
+            }, z.boolean("'todos' deve ser um valor booleano").default(false)),
+            dispositivo: z
+                .string("Dispositivo deve ser um string.")
+                .min(1, "dispositivo não pode ser vazio")
+                .max(255, "dispositivo não pode passar de 255 caracteres")
+                .trim()
+                .optional(),
         })
 
         const dadosBrutos = deslogarUsuarioSchema.safeParse(req.query)
@@ -101,7 +104,7 @@ export const controllerAutenticacao = {
         let dispositivo: string
         const { todos, dispositivo: dispositivoAtual } = dadosBrutos.data
 
-        if(dispositivoAtual){
+        if (dispositivoAtual) {
             dispositivo = dispositivoAtual
         } else {
             dispositivo = req.dispositivo
@@ -112,17 +115,17 @@ export const controllerAutenticacao = {
             // chamando service
             await serviceAutenticacao.desefetivarLogin({
                 usuario,
-                dispositivo: todos ? undefined : dispositivo
+                dispositivo: todos ? undefined : dispositivo,
             })
         } catch (erro) {
             const { message } = extrairErro.erro(erro)
 
-            switch(message){
+            switch (message) {
                 case "NO_DEVICES_EXCLUDED":
                     return res.status(404).json({
                         msg: "Nenhum dispositivo encontrado pra revogar.",
-                        "msg-code": 9
-                    })                    
+                        "msg-code": 9,
+                    })
             }
             console.error("Erro no endpoint de deslogar usuario, erro: ", erro)
             return res.status(500).json({

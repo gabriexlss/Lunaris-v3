@@ -62,7 +62,17 @@ export const serviceAutenticacao = {
     // efetiva o login do usuario, registrando seu dispositivo e criando seu token
     efetivarLogin: async ({ id, ip, agente }: efetivarLoginProps) => {
         // tratando o agente
-        const Dispositivos = ["Bot", "iPhone", "iPad", "Android", "Postman","ChromeOS", "Windows", "macOS", "Linux"] as const
+        const Dispositivos = [
+            "Bot",
+            "iPhone",
+            "iPad",
+            "Android",
+            "Postman",
+            "ChromeOS",
+            "Windows",
+            "macOS",
+            "Linux",
+        ] as const
 
         const agenteTratado = Dispositivos.find((so) => agente.includes(so)) ?? "Desconhecido"
 
@@ -101,7 +111,7 @@ export const serviceAutenticacao = {
                 )
             )
             .returning()
-        if(dispositivos.length === 0){
+        if (dispositivos.length === 0) {
             throw new Error("NO_DEVICES_EXCLUDED")
         }
         return

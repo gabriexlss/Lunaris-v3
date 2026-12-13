@@ -1,6 +1,5 @@
 import { index, inet, pgTable, timestamp, uuid, varchar } from "drizzle-orm/pg-core"
 import { usuariosTable } from "./usuario.js"
-import type { z } from "zod";
 
 // Tabela do usuario
 export const dispositivosTable = pgTable(

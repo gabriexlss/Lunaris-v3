@@ -3,7 +3,7 @@ import { eq, getTableColumns, or } from "drizzle-orm"
 import { db } from "../../db/index.js"
 import { type Usuario, usuariosTable } from "../../db/schema.js"
 import { extrairErro } from "../../utils/extrairErros.js"
-import { serviceAutenticacao } from "./autenticacao.service.js";
+import { serviceAutenticacao } from "./autenticacao.service.js"
 
 // tipos
 interface criarUsuarioProps {
@@ -40,10 +40,7 @@ export const serviceUsuario = {
         // criando o usuario
         let usuario: Usuario | undefined
         try {
-            [usuario] = await db
-                .insert(usuariosTable)
-                .values({ nome, email, username, senha: senhaHash })
-                .returning()
+            ;[usuario] = await db.insert(usuariosTable).values({ nome, email, username, senha: senhaHash }).returning()
         } catch (erro) {
             const { constraint } = extrairErro.pg(erro)
             switch (constraint) {
@@ -55,27 +52,23 @@ export const serviceUsuario = {
                     throw new Error("UNKNOWN")
             }
         }
-        if(!usuario){
-            throw new Error ("USER_NOT_CREATED")
+        if (!usuario) {
+            throw new Error("USER_NOT_CREATED")
         }
         // efetivo o login
         const token = await serviceAutenticacao.efetivarLogin({
             id: usuario.id,
             ip,
-            agente
+            agente,
         })
         // retorna o usuario
         return {
             usuario,
-            token
+            token,
         }
     },
     // obtem os usuarios pelo usuario (id) ou username ou obtem todos
-    obterUsuario: async ({
-        usuario,
-        username,
-        withPassword = false
-    }: obterUsuarioProps) => {
+    obterUsuario: async ({ usuario, username, withPassword = false }: obterUsuarioProps) => {
         // seleciono quais as colunas eu quero
         const { id, ...colunasDesejadas } = getTableColumns(usuariosTable)
 
@@ -91,7 +84,7 @@ export const serviceUsuario = {
             )
         const usuariosTratados = usuarios.map((u) => ({
             ...u,
-            senha: withPassword ? u.senha : undefined
+            senha: withPassword ? u.senha : undefined,
         }))
 
         // se nao vier nada, retorna undefined
@@ -104,22 +97,22 @@ export const serviceUsuario = {
     },
     editarUsuario: async ({ nome, username, senha, senhaAtual, email, usuario }: editarUsuarioProps) => {
         // pequena validação pra ver se tem algo pra editar
-        if(!nome && !username && !senha && !email){
+        if (!nome && !username && !senha && !email) {
             throw new Error("NO_FIELDS_SUBMITTED")
         }
 
         // se o usuario tentar mudar a senha, verifico se mandou a senha atual e se ela é valida, além de ja fazer o hash
-        let senhaHash: string | undefined = undefined
-        if(senha){
-            if(!senhaAtual){
+        let senhaHash: string | undefined
+        if (senha) {
+            if (!senhaAtual) {
                 throw new Error("CURRENT_PASSWORD_NOT_SENT")
             }
-            const [dadosUsuario] = await serviceUsuario.obterUsuario({ usuario, withPassword: true }) ?? []
+            const [dadosUsuario] = (await serviceUsuario.obterUsuario({ usuario, withPassword: true })) ?? []
 
-            if(!dadosUsuario || !dadosUsuario.senha){
+            if (!dadosUsuario?.senha) {
                 throw new Error("USER_NOT_FOUND")
             }
-            if(!await argon2.verify(dadosUsuario.senha, senhaAtual)){
+            if (!(await argon2.verify(dadosUsuario.senha, senhaAtual))) {
                 throw new Error("PASSWORDS_NOT_MATCH")
             }
             // se chegou até aq, tá tudo certo
@@ -129,14 +122,16 @@ export const serviceUsuario = {
         // edito os dados do usuario
         let update: Usuario | undefined
         try {
-            [update] = await db.update(usuariosTable).set({
-            nome: nome ? nome : undefined,
-            username: username ? username : undefined,
-            senha: senhaHash ? senhaHash : undefined,
-            email: email ? email : undefined
-        }).where(
-            eq(usuariosTable.id, usuario)
-        ).returning()
+            ;[update] = await db
+                .update(usuariosTable)
+                .set({
+                    nome: nome ? nome : undefined,
+                    username: username ? username : undefined,
+                    senha: senhaHash ? senhaHash : undefined,
+                    email: email ? email : undefined,
+                })
+                .where(eq(usuariosTable.id, usuario))
+                .returning()
         } catch (erro) {
             const { constraint } = extrairErro.pg(erro)
             switch (constraint) {
@@ -148,13 +143,13 @@ export const serviceUsuario = {
                     throw new Error("UNKNOWN")
             }
         }
-        
-        if(!update){
+
+        if (!update) {
             throw new Error("USER_NOT_UPDATED")
         }
 
         // se a senha tiver sido trocada, desconecta todos os dispositivos
-        if(senhaHash){
+        if (senhaHash) {
             await serviceAutenticacao.desefetivarLogin({ usuario })
         }
 
@@ -163,23 +158,21 @@ export const serviceUsuario = {
     },
     excluirUsuario: async ({ senha, usuario }: deletarUsuarioProps) => {
         // pega o usuario atual
-        const [usuarioAtual] = await serviceUsuario.obterUsuario({ usuario, withPassword: true }) ?? []
+        const [usuarioAtual] = (await serviceUsuario.obterUsuario({ usuario, withPassword: true })) ?? []
 
         // se nao tiver vindo nem usuario nem senha tem algo de mt errado, ai manda um erro vazio msm
-        if(!usuarioAtual || !usuarioAtual.senha){
+        if (!usuarioAtual?.senha) {
             throw new Error()
         }
 
         // valida se a senha ta certa
-        if(!await argon2.verify(usuarioAtual.senha, senha)){
+        if (!(await argon2.verify(usuarioAtual.senha, senha))) {
             throw new Error("PASSWORDS_NOT_MATCH")
         }
 
         // deleta o usuario de forma irreversivel, alias, por isso pedi a senha, pra nao fazer cagada
-        await db.delete(usuariosTable).where(
-            eq(usuariosTable.id, usuario)
-        )
+        await db.delete(usuariosTable).where(eq(usuariosTable.id, usuario))
 
         return
-    }
+    },
 }
