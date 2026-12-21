@@ -4,12 +4,19 @@ import express from "express"
 import { env } from "./env.js"
 import rotas from "./mainRoutes.js"
 
+interface imagem {
+    arquivo: Buffer
+    tipo: string
+}
+
 // definindo tipos globais do express
 declare global {
     namespace Express {
         interface Request {
             usuario: string
             dispositivo: string
+            imagem: imagem
+            imagens: imagem[]
         }
     }
 }
