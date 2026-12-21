@@ -1,6 +1,6 @@
 import Router from "express"
 import { controllerUsuario } from "../../controllers/usuario/usuario.controller.js"
-import { middlewareAutenticacao } from "../../middlewares/autenticacao.middleware.js"
+import { middlewareAutenticacao } from "../../middlewares/autenticacao/autenticacao.middleware.js"
 import rotasAutenticacao from "./autenticacao.route.js"
 
 // rotas do usuario

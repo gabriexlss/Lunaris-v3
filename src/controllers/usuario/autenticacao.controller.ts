@@ -26,42 +26,34 @@ export const controllerAutenticacao = {
         const ip = req.ip ?? "0.0.0.0"
 
         // chamando o service
-        try {
-            const token = await serviceAutenticacao.logarUsuarioCredencial({
-                login,
-                senha,
-                agente,
-                ip,
-            })
+        const token = await serviceAutenticacao.logarUsuarioCredencial({
+            login,
+            senha,
+            agente,
+            ip,
+        })
 
-            // se não tiver token, manda embora
-            if (!token) {
-                return res.status(401).json({
-                    msg: "Login ou senha inválidos",
-                    "msg-code": 5,
-                })
-            }
-            // retorna com o cookie
-            return res
-                .status(200)
-                .cookie("sessao_token", token, {
-                    httpOnly: true,
-                    secure: env.NODE_ENV === "production",
-                    sameSite: "lax",
-                    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 dias
-                    path: "/",
-                })
-                .json({
-                    msg: "Login Realizado com Sucesso.",
-                    "msg-code": 0,
-                })
-        } catch (erro) {
-            console.error("Erro no endpoint de cadastrar usuario, erro: ", erro)
-            return res.status(500).json({
-                msg: "Erro Interno no Servidor.",
-                "msg-code": 1,
+        // se não tiver token, manda embora
+        if (!token) {
+            return res.status(401).json({
+                msg: "Login ou senha inválidos",
+                "msg-code": 5,
             })
         }
+        // retorna com o cookie
+        return res
+            .status(200)
+            .cookie("sessao_token", token, {
+                httpOnly: true,
+                secure: env.NODE_ENV === "production",
+                sameSite: "lax",
+                maxAge: 30 * 24 * 60 * 60 * 1000, // 30 dias
+                path: "/",
+            })
+            .json({
+                msg: "Login Realizado com Sucesso.",
+                "msg-code": 0,
+            })
     },
     deslogarUsuario: async (req: Request, res: Response) => {
         // criação do schema
@@ -124,14 +116,11 @@ export const controllerAutenticacao = {
                 case "NO_DEVICES_EXCLUDED":
                     return res.status(404).json({
                         msg: "Nenhum dispositivo encontrado pra revogar.",
-                        "msg-code": 9,
+                        "msg-code": 14,
                     })
+                default:
+                    throw erro
             }
-            console.error("Erro no endpoint de deslogar usuario, erro: ", erro)
-            return res.status(500).json({
-                msg: "Erro Interno no Servidor.",
-                "msg-code": 1,
-            })
         }
         // retornando usuario
         // não precisa deletar o cookie, pq se o dispositivo atual do usuario tiver sido removido, o middleware ja vai remover automaticamente
@@ -180,30 +169,22 @@ export const controllerAutenticacao = {
         const dispositivo = req.dispositivo
 
         // chamando o service
-        try {
-            const dadosDispositivos = await serviceAutenticacao.obterDispositivos({
-                revogados: revogado,
-                dispositivoAtual: dispositivo,
-                usuario,
-            })
+        const dadosDispositivos = await serviceAutenticacao.obterDispositivos({
+            revogados: revogado,
+            dispositivoAtual: dispositivo,
+            usuario,
+        })
 
-            if (!dadosDispositivos) {
-                return res.status(404).json({
-                    msg: "Dispositivo não encontrado.",
-                    "msg-code": 6,
-                })
-            }
-
-            return res.status(200).json({
-                dispositivos: dadosDispositivos,
-                "msg-code": 0,
-            })
-        } catch (erro) {
-            console.error("Erro no endpoint de obter dispositivos, erro: ", erro)
-            return res.status(500).json({
-                msg: "Erro Interno no Servidor.",
-                "msg-code": 1,
+        if (!dadosDispositivos) {
+            return res.status(404).json({
+                msg: "Dispositivo não encontrado.",
+                "msg-code": 13,
             })
         }
+
+        return res.status(200).json({
+            dispositivos: dadosDispositivos,
+            "msg-code": 0,
+        })
     },
 }

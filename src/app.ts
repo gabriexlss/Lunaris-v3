@@ -3,6 +3,8 @@ import cors from "cors"
 import express from "express"
 import { env } from "./config/env.js"
 import rotas from "./mainRoutes.js"
+import { middlewareGlobalError } from "./middlewares/error/global.middleware.js"
+import { middlewareRotaNotFound } from "./middlewares/error/rotaNotFound.middleware.js"
 
 interface imagem {
     arquivo: Buffer
@@ -43,5 +45,11 @@ app.use(cookieParser())
 
 // deixando as rotas expostas
 app.use("/", rotas)
+
+// caso o usuario digite uma rota que não existe
+app.use(middlewareRotaNotFound)
+
+// caso aconteça um erro não tratado (todo erro 500)
+app.use(middlewareGlobalError)
 
 export default app

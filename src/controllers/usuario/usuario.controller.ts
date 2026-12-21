@@ -35,19 +35,15 @@ export const controllerUsuario = {
                 case "EMAIL_UNIQUE":
                     return res.status(409).json({
                         msg: "Email já cadastrado no Lunaris.",
-                        "erro-msg": 3,
+                        "msg-code": 3,
                     })
                 case "USERNAME_UNIQUE":
                     return res.status(409).json({
                         msg: "Username já cadastrado no Lunaris.",
-                        "erro-msg": 4,
+                        "msg-code": 4,
                     })
                 default:
-                    console.error("Erro no endpoint de cadastrar usuario, erro: ", erro)
-                    return res.status(500).json({
-                        msg: "Erro Interno no Servidor.",
-                        "erro-msg": 1,
-                    })
+                    throw erro
             }
         }
         return res
@@ -72,7 +68,7 @@ export const controllerUsuario = {
         // validação
         if (!dadosBrutos.success) {
             return res.status(400).json({
-                msg: "Dados Inválidos para criação do usuario.",
+                msg: "Dados Inválidos para edição do usuario.",
                 "msg-code": 2,
                 erro: z.prettifyError(dadosBrutos.error),
             })
@@ -105,34 +101,30 @@ export const controllerUsuario = {
                 case "NO_FIELDS_SUBMITTED":
                     return res.status(400).json({
                         msg: "Nenhum campo enviado para editar o usuario.",
-                        "erro-msg": 7,
+                        "msg-code": 7,
                     })
                 case "CURRENT_PASSWORD_NOT_SENT":
                     return res.status(400).json({
                         msg: "Impossivel mudar a senha sem enviar a senha atual.",
-                        "erro-msg": 8,
+                        "msg-code": 8,
                     })
                 case "PASSWORDS_NOT_MATCH":
                     return res.status(401).json({
                         msg: "Senha atual inválida para realizar a troca da senha.",
-                        "erro-msg": 9,
+                        "msg-code": 9,
                     })
                 case "EMAIL_UNIQUE":
                     return res.status(409).json({
                         msg: "Email já cadastrado no Lunaris.",
-                        "erro-msg": 3,
+                        "msg-code": 3,
                     })
                 case "USERNAME_UNIQUE":
                     return res.status(409).json({
                         msg: "Username já cadastrado no Lunaris.",
-                        "erro-msg": 4,
+                        "msg-code": 4,
                     })
                 default:
-                    console.error("Erro no endpoint de editar usuario, erro: ", erro)
-                    return res.status(500).json({
-                        msg: "Erro Interno no Servidor.",
-                        "erro-msg": 1,
-                    })
+                    throw erro
             }
         }
     },
@@ -140,28 +132,20 @@ export const controllerUsuario = {
     obterUsuario: async (req: Request, res: Response) => {
         const usuario = req.usuario
 
-        try {
-            const dadosUsuario = await serviceUsuario.obterUsuario({ usuario })
+        const dadosUsuario = await serviceUsuario.obterUsuario({ usuario })
 
-            if (!dadosUsuario) {
-                return res.status(404).json({
-                    msg: "Usuario não encontrado.",
-                    "msg-code": 6,
-                })
-            }
-            const usuariosTratados = dadosUsuario.map(({ senha, ...u }) => u)
-
-            return res.status(200).json({
-                usuario: usuariosTratados[0],
-                "msg-code": 0,
-            })
-        } catch (erro) {
-            console.error("Erro no endpoint de obter usuario, erro: ", erro)
-            return res.status(500).json({
-                msg: "Erro Interno no Servidor.",
-                "msg-code": 1,
+        if (!dadosUsuario) {
+            return res.status(404).json({
+                msg: "Usuario não encontrado.",
+                "msg-code": 12,
             })
         }
+        const usuariosTratados = dadosUsuario.map(({ senha, ...u }) => u)
+
+        return res.status(200).json({
+            usuario: usuariosTratados[0],
+            "msg-code": 0,
+        })
     },
     // edita o usuario
     excluirUsuario: async (req: Request, res: Response) => {
@@ -190,14 +174,10 @@ export const controllerUsuario = {
                 case "PASSWORDS_NOT_MATCH":
                     return res.status(401).json({
                         msg: "Senha inválida para excluir conta.",
-                        "erro-msg": 10,
+                        "msg-code": 10,
                     })
                 default:
-                    console.error("Erro no endpoint de excluir usuario, erro: ", erro)
-                    return res.status(500).json({
-                        msg: "Erro Interno no Servidor.",
-                        "erro-msg": 1,
-                    })
+                    throw erro
             }
         }
         // retornando o usuario

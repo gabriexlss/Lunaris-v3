@@ -8,7 +8,7 @@ const router = Router()
 router.get("/health", (_req: Request, res: Response) => {
     return res.status(200).json({
         msg: "OK",
-        "msg-code": 0x00,
+        "msg-code": 0,
     })
 })
 

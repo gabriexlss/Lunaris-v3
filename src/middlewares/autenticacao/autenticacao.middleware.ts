@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express"
-import { serviceAutenticacao } from "../services/usuarios/autenticacao.service.js"
+import { serviceAutenticacao } from "../../services/usuarios/autenticacao.service.js"
 
 export const middlewareAutenticacao = async (req: Request, res: Response, next: NextFunction) => {
     // pegando o cookie

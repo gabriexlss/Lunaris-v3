@@ -29,52 +29,48 @@ export const receberImagem = {
             try {
                 // executa o multer pra encher o req.file
                 await executarSingle(req, res, campo)
-
-                // enche file e verifica se ele veio
-                const file = req.file
-                if (!file) {
-                    return res.status(400).json({
-                        msg: "Nenhuma Imagem enviada.",
-                        "msg-code": 9,
-                    })
-                }
-
-                // verifica se ele tem o tipo adequado
-                const tipo = await fileTypeFromBuffer(file.buffer)
-                if (!tipo || !TIPOS_PERMITIDOS.has(tipo.mime)) {
-                    return res.status(415).json({
-                        msg: "Tipo de arquivo não permitido.",
-                        "msg-code": 10,
-                    })
-                }
-
-                // salva no req
-                req.imagem = {
-                    arquivo: file.buffer,
-                    tipo: tipo.ext,
-                }
-
-                return next()
             } catch (erro) {
                 // se o erro for da instancia MulterErro, verifica se são um dos dois erros mais comuns, que é arquivo mt grande ou falha no processamento
                 if (erro instanceof multer.MulterError) {
                     if (erro.code === "LIMIT_FILE_SIZE") {
                         return res.status(413).json({
-                            msg: `Arquivo excede o limite de ${TAMANHO_POR_ARQUIVO / 1024 / 1024}`,
-                            "msg-code": 11,
+                            msg: `Arquivo excede o limite de ${TAMANHO_POR_ARQUIVO / 1024 / 1024}MB.`,
+                            "msg-code": 17,
                         })
                     }
                     return res.status(400).json({
                         msg: "Erro ao processar o envio da imagem.",
-                        "msg-code": 12,
+                        "msg-code": 18,
                     })
                 }
 
-                console.error(erro)
-                return res.status(500).json({
-                    msg: "Erro Interno do Servidor.",
-                    "msg-code": 1,
+                throw erro
+            }
+
+            // enche file e verifica se ele veio
+            const file = req.file
+            if (!file) {
+                return res.status(400).json({
+                    msg: "Nenhuma Imagem enviada.",
+                    "msg-code": 15,
                 })
             }
+
+            // verifica se ele tem o tipo adequado
+            const tipo = await fileTypeFromBuffer(file.buffer)
+            if (!tipo || !TIPOS_PERMITIDOS.has(tipo.mime)) {
+                return res.status(415).json({
+                    msg: "Tipo de arquivo não permitido.",
+                    "msg-code": 16,
+                })
+            }
+
+            // salva no req
+            req.imagem = {
+                arquivo: file.buffer,
+                tipo: tipo.ext,
+            }
+
+            return next()
         },
 }

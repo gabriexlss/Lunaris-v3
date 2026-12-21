@@ -49,7 +49,7 @@ export const serviceUsuario = {
                 case "usuarios_username_key":
                     throw new Error("USERNAME_UNIQUE")
                 default:
-                    throw new Error("UNKNOWN")
+                    throw erro
             }
         }
         if (!usuario) {
@@ -140,7 +140,7 @@ export const serviceUsuario = {
                 case "usuarios_username_key":
                     throw new Error("USERNAME_UNIQUE")
                 default:
-                    throw new Error("UNKNOWN")
+                    throw erro
             }
         }
 

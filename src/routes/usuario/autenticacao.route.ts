@@ -1,6 +1,6 @@
 import Router from "express"
 import { controllerAutenticacao } from "../../controllers/usuario/autenticacao.controller.js"
-import { middlewareAutenticacao } from "../../middlewares/autenticacao.middleware.js"
+import { middlewareAutenticacao } from "../../middlewares/autenticacao/autenticacao.middleware.js"
 
 // rotas do usuario
 const router = Router()
