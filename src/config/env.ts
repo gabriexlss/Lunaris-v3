@@ -32,6 +32,15 @@ const envSchema = z.object({
         .string("Segredo JWT deve ser uma string")
         .min(32, "Um JWT minimamente seguro deve ter no minimo 32 digitos")
         .transform((secret) => new TextEncoder().encode(secret)),
+    R2_ACCESS_KEY: z
+        .string("Chave de Acesso do R2 deve ser uma string")
+        .min(5, "Chave de Acesso do R2 não pode estar vazia"),
+    R2_SECRET_ACCESS_KEY: z
+        .string("Chave de Acesso Secreta do R2 deve ser uma string")
+        .min(5, "Chave de Acesso secreta do R2 não pode estar vazia"),
+    R2_ENDPOINT: z.string("Endpoint do R2 deve ser uma string").min(1, "Endpoint do R2 não pode estar vazio"),
+    R2_BUCKET: z.string("Bucket do R2 deve ser uma string").min(1, "Bucket do R2 não pode estar vazio"),
+    R2_PUBLIC_URL: z.string("URL Publica do R2 deve ser uma string").min(1, "URL Publica do R2 não pode estar vazio"),
 })
 
 const envCorrigida = envSchema.safeParse(process.env)

@@ -1,4 +1,4 @@
-import { pgEnum, pgTable, text, timestamp, uuid, varchar, date } from "drizzle-orm/pg-core";
+import { date, pgEnum, pgTable, text, timestamp, uuid, varchar } from "drizzle-orm/pg-core"
 
 export const tipoEnum = pgEnum("tipoEnum", ["manga", "manhwa", "manhua", "webtoon", "doujinshi"])
 export const statusEnum = pgEnum("statusEnum", ["andamento", "completo", "cancelado", "hiato"])
@@ -18,11 +18,11 @@ export const mangasTable = pgTable("mangas", {
     sinopse: text().notNull(),
     status: statusEnum().notNull(),
     inicio: date("data_lancamento", {
-        mode: "string"
+        mode: "string",
     }).notNull(),
     fim: date("data_finalizacao", {
-        mode: "string"
+        mode: "string",
     }),
     roteirista: varchar({ length: 50 }).notNull(),
-    artista: varchar({ length: 50 }).notNull()
+    artista: varchar({ length: 50 }).notNull(),
 })

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express"
 import { z } from "zod"
+import { env } from "../../config/env.js"
 import { logarUsuarioSchema } from "../../db/schema.js"
-import { env } from "../../env.js"
 import { serviceAutenticacao } from "../../services/usuarios/autenticacao.service.js"
 import { extrairErro } from "../../utils/extrairErros.js"
 

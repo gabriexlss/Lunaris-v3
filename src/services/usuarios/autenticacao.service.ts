@@ -1,9 +1,9 @@
 import argon2 from "argon2"
 import { and, desc, eq, gt, isNotNull, isNull, lt, or, sql } from "drizzle-orm"
 import { jwtVerify, SignJWT } from "jose"
+import { env } from "../../config/env.js"
 import { db } from "../../db/index.js"
 import { dispositivosTable, usuariosTable } from "../../db/schema.js"
-import { env } from "../../env.js"
 
 // tipos
 interface logarUsuarioProps {

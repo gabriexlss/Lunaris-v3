@@ -1,5 +1,5 @@
 import app from "./app.js"
-import { env } from "./env.js"
+import { env } from "./config/env.js"
 
 // iniciando o servidor
 app.listen(env.PORT, "0.0.0.0", () => {

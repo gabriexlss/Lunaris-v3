@@ -30,6 +30,7 @@
     "packageManager": "pnpm@12.26.0",
     "type": "module",
     "dependencies": {
+        "@aws-sdk/client-s3": "^3.1194.0",
         "argon2": "^0.45.2",
         "cookie-parser": "^1.4.7",
         "cors": "^2.8.6",

@@ -1,7 +1,7 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express from "express"
-import { env } from "./env.js"
+import { env } from "./config/env.js"
 import rotas from "./mainRoutes.js"
 
 interface imagem {
